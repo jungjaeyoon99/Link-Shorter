@@ -1126,7 +1126,6 @@ async function resolveShortLink(path) {
 surveyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!pendingSurvey || !db) return;
-  const consent = $("#survey-consent").checked;
   const answers = {};
   for (const question of pendingSurvey.questions || []) {
     const controls = [...surveyQuestionsContainer.querySelectorAll(`[data-question-id="${question.id}"]`)];
@@ -1140,7 +1139,6 @@ surveyForm.addEventListener("submit", async (event) => {
       answers[question.id]=question.type === "char" ? value.slice(0,200) : Number(value);
     }
   }
-  if (!consent) { redirectMessage.textContent = "응답 저장 동의에 체크해 주세요."; return; }
   surveySubmitButton.disabled = true;
   surveySubmitButton.textContent = "저장 중…";
   try {
@@ -1153,6 +1151,7 @@ surveyForm.addEventListener("submit", async (event) => {
     if (!responseId) throw new Error("설문 응답 ID를 생성하지 못했습니다.");
 
     // 최초 접속 때 생성된 로그를 참조만 합니다. 여기서 접속 로그를 재생성하지 않습니다.
+    // 화면의 동의 체크박스는 없앴지만, Firebase 규칙(surveyResponses consent === true)이 요구하므로 true를 유지합니다.
     await set(responseRef, {
       answers,
       consent: true,

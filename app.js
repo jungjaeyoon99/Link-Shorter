@@ -736,7 +736,7 @@ function renderLinks() {
             ? (hasUnlinkedResponses
               ? "IP 주소는 관리자 전용 비공개 로그에서 조회합니다. 연결 로그 ID가 없는 과거 응답은 IP를 정확하게 소급 연결할 수 없습니다."
               : "IP 주소는 관리자에게만 표시됩니다. 연결 로그 ID는 privateAccessLogs/경로/로그ID에서 확인할 수 있습니다.")
-            : "개인정보 보호를 위해 IP 주소와 브라우저 정보는 표시하지 않습니다. 연결 로그 ID는 관리자에게 문의하거나 로그 추적에 사용할 수 있습니다.";
+            : "연결 로그 ID는 관리자에게 문의하거나 로그 추적에 사용할 수 있습니다.";
           tableHint.textContent += " 질문이 많으면 표를 좌우로 스크롤하세요.";
           responsePanel.append(tableHint);
         } catch (error) {
